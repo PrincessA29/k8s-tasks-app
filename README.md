@@ -125,7 +125,28 @@ minikube service frontend
 Or visit: http://localhost:30000
 
 ---
+## Teardown
 
+```bash
+# Remove application
+kubectl delete -f k8s/
+
+# Verify pods and services are removed
+kubectl get pods
+kubectl get services
+
+# Remove ConfigMap
+kubectl delete configmap postgres-init
+
+# Verify ConfigMap is removed
+kubectl get configmaps
+
+# Stop Minikube
+minikube stop
+
+# Return Docker to normal
+eval $(minikube docker-env -u)
+```
 ## Useful Commands
 
 ### Docker Compose
